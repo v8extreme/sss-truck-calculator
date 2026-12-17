@@ -297,7 +297,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <nav class="tabs" id="tabsNav" role="tablist" aria-label="Truck calculator sections">
       <button class="tab" role="tab" data-act="tab" data-tab="calc" aria-selected="true">Calculator</button>
       <button class="tab" role="tab" data-act="tab" data-tab="saved" aria-selected="false">Saved Loads</button>
-      <button class="tab" role="tab" data-act="tab" data-tab="catalog" id="tabCatalogBtn" aria-selected="false">Catalog & Presets</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="catalog" id="tabCatalogBtn" aria-selected="false">Catalog &amp; Presets</button>
       <button class="tab no-lite" role="tab" data-act="tab" data-tab="backup" aria-selected="false">Backup / Restore</button>
     </nav>
     <div id="warnbar"></div>
@@ -379,7 +379,7 @@ function fmt(n, max) {
   return Number(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: max });
 }
 function fmt2(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[c]; }); }
+function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': """, "'": "&#39;" }[c]; }); }
 function uid(p) { return p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -826,7 +826,7 @@ function openPresetPicker() {
     var ph = pr.photoId && PhotoStore.get(pr.photoId);
     return '<div class="pickcard"><div>' + (ph ? '<img class="thumb" style="width:72px;height:54px;object-fit:cover;border-radius:6px;cursor:zoom-in" src="' + ph.dataUrl + '" data-lightbox="' + esc(ph.id) + '" alt="">' : "") + '</div><div class="info"><b>' + esc(pr.name) + "</b>" + badge(pr.tag) + " <span>" + dimTxt(pr) + " \u00b7 " + fmt(pr.weightLbs, 2) + " lbs \u00b7 " + fmt2(CALC.cuft(pr.l, pr.w, pr.h)) + ' cu ft</span></div><input class="qty" type="number" min="1" step="1" value="1" aria-label="Quantity" data-q="' + esc(pr.id) + '"><button class="btn mini" data-add="' + esc(pr.id) + '">Add</button></div>';
   }).join("");
-  var ov = openModal("<h2>" + (IS_LITE ? "Add from My Presets" : "Add Standard Full Pallet") + "</h2><p class=\"hint\">" + (IS_LITE ? "Pick one of your saved pallets. Size and weight fill in automatically and can still be edited afterwards." : "Pick a ready-to-ship preset. Size and weight fill in automatically and can still be edited on the pallet afterwards.") + "</p>" + (cards ? '<div class="pickgrid">' + cards + "</div>" : '<div class="empty-note">' + (IS_LITE ? "No saved presets yet. Tap \u201cSave as preset\u201d on any pallet, or add one under My Presets." : "No presets yet. Add some in Catalog & Presets.") + "</div>") + '<div class="actions"><button class="btn sec" data-c="close">Close</button></div>');
+  var ov = openModal("<h2>" + (IS_LITE ? "Add from My Presets" : "Add Standard Full Pallet") + "</h2><p class=\"hint\">" + (IS_LITE ? "Pick one of your saved pallets. Size and weight fill in automatically and can still be edited afterwards." : "Pick a ready-to-ship preset. Size and weight fill in automatically and can still be edited on the pallet afterwards.") + "</p>" + (cards ? '<div class="pickgrid">' + cards + "</div>" : '<div class="empty-note">' + (IS_LITE ? "No saved presets yet. Tap \u201cSave as preset\u201d on any pallet, or add one under My Presets." : "No presets yet. Add some in Catalog &amp; Presets.") + "</div>") + '<div class="actions"><button class="btn sec" data-c="close">Close</button></div>');
   ov.addEventListener("click", function (e) {
     if (e.target.closest("[data-c]")) { ov._close(); return; }
     var b = e.target.closest("[data-add]"); if (!b) return;
